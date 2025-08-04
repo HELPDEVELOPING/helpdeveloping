@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 2%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 5%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 0 0% 10%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 15%;
+  --input: 0 0% 15%;
+  --ring: 0 0% 100%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    background: linear-gradient(135deg, 
+      #1a1a1a 0%, 
+      #2d4a4a 15%, 
+      #1a1a1a 30%, 
+      #4a2d3a 45%, 
+      #1a1a1a 60%, 
+      #3a4a2d 75%, 
+      #1a1a1a 100%
+    );
+    background-attachment: fixed;
+    @apply text-white;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(64, 224, 208, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 127, 80, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 70%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(240, 230, 140, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(176, 224, 230, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Fluid Art Glow Effects */
+  .teal-glow {
+    @apply transition-all duration-300;
+    box-shadow: 0 0 20px rgba(64, 224, 208, 0.4);
+  }
+  
+  .teal-glow:hover {
+    box-shadow: 0 0 30px rgba(64, 224, 208, 0.6), 0 0 60px rgba(64, 224, 208, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .coral-glow {
+    @apply transition-all duration-300;
+    box-shadow: 0 0 20px rgba(255, 127, 80, 0.4);
+  }
+  
+  .coral-glow:hover {
+    box-shadow: 0 0 30px rgba(255, 127, 80, 0.6), 0 0 60px rgba(255, 127, 80, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .peach-glow {
+    @apply transition-all duration-300;
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+  }
+  
+  .peach-glow:hover {
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 182, 193, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Fade In Animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Scale Hover Effect */
+  .scale-hover {
+    @apply transition-transform duration-300;
+  }
+  
+  .scale-hover:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, #40E0D0, #FF7F50, #FFB6C1, #F0E68C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .fluid-text {
+    background: linear-gradient(135deg, #40E0D0, #FF7F50, #FFB6C1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
